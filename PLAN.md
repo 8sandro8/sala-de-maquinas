@@ -68,7 +68,7 @@ El proyecto se desarrollará con código modular y siguiendo buenas prácticas d
 ### Contrato de la API
 - La API devuelve siempre JSON. Los campos van en inglés y los mensajes de error en español.
 - Los campos `is_active`, `is_running` e `is_done` se envían y se reciben como `true` o `false`. La conversión a `0` o `1` se hace en la capa de servicios.
-- Los errores tienen siempre este formato: `{ "error": "mensaje" }`.
+- Los errores tienen siempre este formato: `{ "error": "mensaje" }`. Los errores inesperados responden 500 con `{ "error": "Error interno del servidor" }`, sin incluir stack ni detalles internos de SQL o Knex.
 - Hay tres recursos: `devices`, `services` y `maintenances`. Para cada uno existen estos endpoints, sustituyendo `{resource}` por el nombre del recurso:
 
 | Método | Ruta | Respuesta correcta | Errores posibles |
@@ -80,8 +80,9 @@ El proyecto se desarrollará con código modular y siguiendo buenas prácticas d
 | DELETE | `/api/{resource}/:id` | 204 sin contenido | 400 id no válido, 404 no existe |
 
 - La lista de `services` y la de `maintenances` aceptan el filtro opcional `?device_id=`. Si el filtro `?device_id=` no es un entero, la lista devuelve 400.
-- Validaciones: los campos obligatorios deben venir informados; `type` solo admite los valores permitidos de la sección 5; `port` debe estar entre 1 y 65535; `maintenance_date` debe ser una fecha válida en formato `YYYY-MM-DD`; en `services` y `maintenances`, `device_id` debe corresponder a un `device` que exista (si no, 400); el `id` de la URL debe ser un entero (si no, 400).
-- Un `device` con un `name` que ya existe devuelve 409.
+- Validaciones: los campos obligatorios deben venir informados; `type` solo admite los valores permitidos de la sección 5; `port` debe estar entre 1 y 65535; `maintenance_date` debe ser una fecha válida en formato `YYYY-MM-DD`; en `services` y `maintenances`, `device_id` debe corresponder a un `device` que exista (si no, 400); el `id` de la URL debe ser un entero positivo (mayor que 0; si no, 400).
+- Un `device` con un `name` que ya existe devuelve 409 (en un PUT, solo si lo tiene otro `device`, no el mismo).
+- Códigos de estado de error: 400 (datos o parámetros no válidos), 404 (no existe), 409 (`name` repetido en `devices`) y 500 (error inesperado del servidor).
 - Un `PUT` funciona como un `POST` sobre un `id` que existe: se validan los mismos campos. Los campos opcionales que no se envían se guardan como `null` y los booleanos que no se envían toman su valor por defecto. Los campos `id` y `created_at` no se pueden modificar.
 
 ### Requisitos del frontend
@@ -94,6 +95,7 @@ El proyecto se desarrollará con código modular y siguiendo buenas prácticas d
 - Funciones reutilizables para no repetir el mismo código en los tres bloques.
 - Las llamadas a la API usan `fetch` con `async/await`.
 - Todos los textos de la interfaz van en español.
+- Los datos que vienen de la API o del usuario se pintan con `textContent` o creando los elementos con el DOM; nunca con `innerHTML`.
 
 ## 5. Modelo de datos
 ### Tabla `devices`
@@ -176,8 +178,8 @@ El proyecto se desarrollará con código modular y siguiendo buenas prácticas d
 - [x] Paso 3: Crear las migraciones de las tres tablas en `db/migrations` y los seeds en `db/seeds`. Ejecutarlos en `development` con `npm run migrate` y `npm run seed`, y comprobar que las tablas y los datos existen.
 
 ### Fase 2. Skills
-- [ ] Paso 4: Crear la skill `rest-endpoints` en `.agent/skills/` con las convenciones para crear endpoints de esta API: estructura de rutas, métodos HTTP, validación de parámetros, tratamiento de errores, formato de las respuestas y códigos de estado del contrato. La skill es una carpeta con un fichero llamado `skill.md`. El fichero empieza con una sección entre tres guiones (`---`) que contiene `name` y `description`. La `description` explica de forma concreta qué hace la skill y cuándo se usa, porque el agente la lee para decidir si la aplica. Después va el texto en Markdown con las reglas, los pasos y un ejemplo. Si hace falta, una carpeta `resources/` con ficheros de apoyo.
-- [ ] Paso 5: Crear la skill `crud-interface` en `.agent/skills/` con las convenciones de las interfaces de gestión: formularios de creación y edición, tablas, confirmación antes de borrar, mensajes de éxito y de error, validación de formularios y reutilización de funciones. La skill es una carpeta con un fichero llamado `skill.md`. El fichero empieza con una sección entre tres guiones (`---`) que contiene `name` y `description`. La `description` explica de forma concreta qué hace la skill y cuándo se usa, porque el agente la lee para decidir si la aplica. Después va el texto en Markdown con las reglas, los pasos y un ejemplo. Si hace falta, una carpeta `resources/` con ficheros de apoyo.
+- [x] Paso 4: Crear la skill `rest-endpoints` en `.agent/skills/` con las convenciones para crear endpoints de esta API: estructura de rutas, métodos HTTP, validación de parámetros, tratamiento de errores, formato de las respuestas y códigos de estado del contrato. La skill es una carpeta con un fichero llamado `SKILL.md` (en mayúsculas). El fichero empieza con una sección entre tres guiones (`---`) que contiene `name` y `description`. La `description` explica de forma concreta qué hace la skill y cuándo se usa, porque el agente la lee para decidir si la aplica. Después va el texto en Markdown con las reglas, los pasos y un ejemplo. Si hace falta, una carpeta `resources/` con ficheros de apoyo.
+- [x] Paso 5: Crear la skill `crud-interface` en `.agent/skills/` con las convenciones de las interfaces de gestión: formularios de creación y edición, tablas, confirmación antes de borrar, mensajes de éxito y de error, validación de formularios y reutilización de funciones. La skill es una carpeta con un fichero llamado `SKILL.md` (en mayúsculas). El fichero empieza con una sección entre tres guiones (`---`) que contiene `name` y `description`. La `description` explica de forma concreta qué hace la skill y cuándo se usa, porque el agente la lee para decidir si la aplica. Después va el texto en Markdown con las reglas, los pasos y un ejemplo. Si hace falta, una carpeta `resources/` con ficheros de apoyo.
 
 ### Fase 3. Backend
 - [ ] Paso 6: Implementar la capa de servicios (`devices.service.js`, `services.service.js` y `maintenances.service.js`), incluyendo la conversión entre `0` o `1` y `true` o `false`.

@@ -1,0 +1,102 @@
+
+> sos@1.0.0 test
+> jest --verbose
+
+PASS tests/errors.test.js
+  Gestión centralizada de errores
+    ✓ devuelve 400 con { error: "JSON no válido" } cuando el JSON está mal formado (46 ms)
+    ✓ devuelve 500 con { error: "Error interno del servidor" } sin detalles internos ni stack ante un fallo inesperado (12 ms)
+
+PASS tests/devices.test.js
+  API de dispositivos (/api/devices)
+    GET /api/devices
+      ✓ devuelve 200 con una lista vacía si no hay dispositivos (40 ms)
+      ✓ devuelve 200 con la lista de dispositivos creados (32 ms)
+    GET /api/devices/:id
+      ✓ devuelve 200 con el dispositivo solicitado (13 ms)
+      ✓ devuelve 400 si el id no es válido (0, -1, abc) (16 ms)
+      ✓ devuelve 404 si el dispositivo no existe (6 ms)
+    POST /api/devices
+      ✓ devuelve 201 al crear un dispositivo con valores por defecto y booleanos (6 ms)
+      ✓ devuelve 201 respetando is_active cuando se envía como false (9 ms)
+      ✓ devuelve 409 si ya existe un dispositivo con el mismo name (8 ms)
+      ✓ devuelve 400 si el body está vacío o no es un objeto (7 ms)
+      ✓ devuelve 400 si faltan campos obligatorios (name o type) (7 ms)
+      ✓ devuelve 400 si type no es un valor permitido (5 ms)
+      ✓ devuelve 400 si los campos tienen un tipo incorrecto (8 ms)
+      ✓ devuelve 400 si is_active no es un booleano (9 ms)
+    PUT /api/devices/:id
+      ✓ devuelve 200 al actualizar, pone opcionales no enviados en null y no cambia id ni created_at (9 ms)
+      ✓ devuelve 200 al hacer PUT manteniendo su propio name (9 ms)
+      ✓ devuelve 409 al hacer PUT con el name de otro dispositivo (12 ms)
+      ✓ devuelve 400 si el id no es válido (0, -1, abc) (8 ms)
+      ✓ devuelve 404 si el dispositivo no existe (4 ms)
+      ✓ devuelve 400 si los datos enviados en PUT son inválidos (7 ms)
+    DELETE /api/devices/:id
+      ✓ devuelve 204 sin cuerpo y luego GET por id devuelve 404 (9 ms)
+      ✓ devuelve 400 si el id no es válido (0, -1, abc) (10 ms)
+      ✓ devuelve 404 si el dispositivo no existe (3 ms)
+    Borrado en cascada
+      ✓ al borrar un dispositivo se borran también sus servicios y mantenimientos (32 ms)
+
+PASS tests/services.test.js
+  API de servicios (/api/services)
+    GET /api/services
+      ✓ devuelve 200 con una lista vacía si no hay servicios (38 ms)
+      ✓ devuelve 200 con todos los servicios y permite filtrar por ?device_id= (47 ms)
+      ✓ devuelve 400 si el filtro ?device_id= no es un entero (?device_id=abc) (6 ms)
+      ✓ devuelve 200 con lista vacía si el filtro es ?device_id=0 (13 ms)
+    GET /api/services/:id
+      ✓ devuelve 200 con el servicio solicitado (18 ms)
+      ✓ devuelve 400 si el id no es válido (0, -1, abc) (9 ms)
+      ✓ devuelve 404 si el servicio no existe (4 ms)
+    POST /api/services
+      ✓ devuelve 201 al crear un servicio con valores por defecto y port sin enviar (9 ms)
+      ✓ devuelve 201 cuando port es null o un entero válido y is_running es false (8 ms)
+      ✓ devuelve 400 si port está fuera de rango o no es un entero (0, 70000, "80", 1.5) (12 ms)
+      ✓ devuelve 400 si device_id no existe o viene como texto (6 ms)
+      ✓ devuelve 400 si el body está vacío, no es objeto o faltan campos obligatorios (16 ms)
+      ✓ devuelve 400 si los campos tienen un tipo incorrecto o is_running no es booleano (19 ms)
+    PUT /api/services/:id
+      ✓ devuelve 200 al actualizar, deja opcionales no enviados en null y no cambia id ni created_at (11 ms)
+      ✓ devuelve 400 si en PUT el device_id no existe o es texto (15 ms)
+      ✓ devuelve 400 si el id no es válido (0, -1, abc) (14 ms)
+      ✓ devuelve 404 si el servicio no existe (8 ms)
+    DELETE /api/services/:id
+      ✓ devuelve 204 sin cuerpo y luego GET por id devuelve 404 (12 ms)
+      ✓ devuelve 400 si el id no es válido (0, -1, abc) (8 ms)
+      ✓ devuelve 404 si el servicio no existe (3 ms)
+
+PASS tests/maintenances.test.js
+  API de mantenimientos (/api/maintenances)
+    GET /api/maintenances
+      ✓ devuelve 200 con una lista vacía si no hay mantenimientos (38 ms)
+      ✓ devuelve 200 con todos los mantenimientos y permite filtrar por ?device_id= (42 ms)
+      ✓ devuelve 400 si el filtro ?device_id= no es un entero (?device_id=abc) (5 ms)
+      ✓ devuelve 200 con lista vacía si el filtro es ?device_id=0 (14 ms)
+    GET /api/maintenances/:id
+      ✓ devuelve 200 con el mantenimiento solicitado (16 ms)
+      ✓ devuelve 400 si el id no es válido (0, -1, abc) (10 ms)
+      ✓ devuelve 404 si el mantenimiento no existe (4 ms)
+    POST /api/maintenances
+      ✓ devuelve 201 al crear un mantenimiento con is_done por defecto en false (11 ms)
+      ✓ devuelve 201 respetando is_done cuando se envía como true (9 ms)
+      ✓ devuelve 400 si maintenance_date tiene formato incorrecto o fecha imposible (2026-02-30) (20 ms)
+      ✓ devuelve 400 si device_id no existe o viene como texto (7 ms)
+      ✓ devuelve 400 si el body está vacío, no es objeto o faltan campos obligatorios (12 ms)
+      ✓ devuelve 400 si type no está permitido, tipos son incorrectos o is_done no es booleano (18 ms)
+    PUT /api/maintenances/:id
+      ✓ devuelve 200 al actualizar, aplica is_done por defecto si no se envía y no cambia id ni created_at (11 ms)
+      ✓ devuelve 400 si en PUT el device_id no existe o es texto (13 ms)
+      ✓ devuelve 400 si el id no es válido (0, -1, abc) (12 ms)
+      ✓ devuelve 404 si el mantenimiento no existe (9 ms)
+    DELETE /api/maintenances/:id
+      ✓ devuelve 204 sin cuerpo y luego GET por id devuelve 404 (12 ms)
+      ✓ devuelve 400 si el id no es válido (0, -1, abc) (6 ms)
+      ✓ devuelve 404 si el mantenimiento no existe (3 ms)
+
+Test Suites: 4 passed, 4 total
+Tests:       65 passed, 65 total
+Snapshots:   0 total
+Time:        1.315 s, estimated 2 s
+Ran all test suites.

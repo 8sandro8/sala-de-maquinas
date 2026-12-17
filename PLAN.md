@@ -193,20 +193,20 @@ El proyecto se desarrollará con código modular y siguiendo buenas prácticas d
 ### Fase 5. Entrega
 - [x] Paso 11: Escribir el `README.md` con los requisitos, la instalación, cómo ejecutar migraciones y seeds, cómo arrancar la aplicación, cómo ejecutar las pruebas y la estructura del proyecto.
 - [x] Paso 12: Exportar las conversaciones con Antigravity a `docs/conversaciones/` en formato markdown y revisar que son fieles.
-- [ ] Paso 13: Revisión final: comprobar cada criterio de la sección 6 y marcar las casillas de la sección 8.
+- [x] Paso 13: Revisión final: comprobar cada criterio de la sección 6 y marcar las casillas de la sección 8.
 
 ## 8. Requisitos de la actividad y entregables
 Requisitos:
-- [ ] Requisito 1: PLAN.md con descripción, funcionalidades, tecnologías, arquitectura, modelo de datos y criterios para comprobar que funciona.
-- [ ] Requisito 2: al menos una skill personalizada, con una finalidad concreta y reutilizable.
-- [ ] Requisito 3: base de datos con al menos tres tablas relacionadas (relaciones, integridad referencial y datos de prueba); API REST con CRUD, métodos HTTP correctos, validación y gestión de errores; interfaz web que consume la API; la aplicación se ejecuta, el CRUD funciona y los datos persisten.
-- [ ] Requisito 4: pruebas generadas y ejecutadas con Antigravity (endpoints principales, CRUD y datos incorrectos), corrección de los errores detectados y resultados de la ejecución como evidencia.
+- [x] Requisito 1: PLAN.md con descripción, funcionalidades, tecnologías, arquitectura, modelo de datos y criterios para comprobar que funciona.
+- [x] Requisito 2: al menos una skill personalizada, con una finalidad concreta y reutilizable.
+- [x] Requisito 3: base de datos con al menos tres tablas relacionadas (relaciones, integridad referencial y datos de prueba); API REST con CRUD, métodos HTTP correctos, validación y gestión de errores; interfaz web que consume la API; la aplicación se ejecuta, el CRUD funciona y los datos persisten.
+- [x] Requisito 4: pruebas generadas y ejecutadas con Antigravity (endpoints principales, CRUD y datos incorrectos), corrección de los errores detectados y resultados de la ejecución como evidencia.
 
 Entregables (repositorio Git):
-- [ ] Código fuente completo de la aplicación.
-- [ ] Scripts de creación de la base de datos o migraciones.
-- [ ] README.md con instrucciones de instalación y ejecución.
-- [ ] PLAN.md con la planificación del proyecto.
-- [ ] Archivos de las skills desarrolladas.
-- [ ] Pruebas automatizadas.
-- [ ] Evidencias de las interacciones con Antigravity.
+- [x] Código fuente completo de la aplicación.
+- [x] Scripts de creación de la base de datos o migraciones.
+- [x] README.md con instrucciones de instalación y ejecución.
+- [x] PLAN.md con la planificación del proyecto.
+- [x] Archivos de las skills desarrolladas.
+- [x] Pruebas automatizadas.
+- [x] Evidencias de las interacciones con Antigravity.

@@ -191,8 +191,8 @@ El proyecto se desarrollará con código modular y siguiendo buenas prácticas d
 - [x] Paso 10: Servir `public/` desde Express y comprobar en el navegador que se puede crear, editar y borrar (con confirmación) en los tres bloques, que salen los mensajes y que los datos siguen ahí tras reiniciar el servidor.
 
 ### Fase 5. Entrega
-- [ ] Paso 11: Escribir el `README.md` con los requisitos, la instalación, cómo ejecutar migraciones y seeds, cómo arrancar la aplicación, cómo ejecutar las pruebas y la estructura del proyecto.
-- [ ] Paso 12: Exportar las conversaciones con Antigravity a `docs/conversaciones/` en formato markdown y revisar que son fieles.
+- [x] Paso 11: Escribir el `README.md` con los requisitos, la instalación, cómo ejecutar migraciones y seeds, cómo arrancar la aplicación, cómo ejecutar las pruebas y la estructura del proyecto.
+- [x] Paso 12: Exportar las conversaciones con Antigravity a `docs/conversaciones/` en formato markdown y revisar que son fieles.
 - [ ] Paso 13: Revisión final: comprobar cada criterio de la sección 6 y marcar las casillas de la sección 8.
 
 ## 8. Requisitos de la actividad y entregables

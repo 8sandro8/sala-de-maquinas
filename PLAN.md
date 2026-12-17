@@ -187,8 +187,8 @@ El proyecto se desarrollará con código modular y siguiendo buenas prácticas d
 - [x] Paso 8: Escribir las pruebas con Jest y Supertest en `tests/` (base de datos en memoria) para todos los endpoints: CRUD de los tres recursos, datos incorrectos (`400`), ids que no existen (`404`), `name` repetido (`409`), `device_id` inexistente y borrado en cascada. Antes de las pruebas se ejecutan las migraciones sobre la base de datos en memoria y se limpian los datos entre pruebas para que no dependan unas de otras. Ejecutarlas con `npm test`, analizar los fallos, corregir el código y repetir hasta que pasen todas. Guardar el resultado de la ejecución en `docs/evidencias/resultado-pruebas.txt`. No pasar al frontend hasta que todas las pruebas pasen.
 
 ### Fase 4. Frontend
-- [ ] Paso 9: Crear `public/index.html`, `public/css/styles.css`, `public/js/api.js` y `public/js/main.js` según los requisitos del frontend, usando la skill `crud-interface`.
-- [ ] Paso 10: Servir `public/` desde Express y comprobar en el navegador que se puede crear, editar y borrar (con confirmación) en los tres bloques, que salen los mensajes y que los datos siguen ahí tras reiniciar el servidor.
+- [x] Paso 9: Crear `public/index.html`, `public/css/styles.css`, `public/js/api.js` y `public/js/main.js` según los requisitos del frontend, usando la skill `crud-interface`.
+- [x] Paso 10: Servir `public/` desde Express y comprobar en el navegador que se puede crear, editar y borrar (con confirmación) en los tres bloques, que salen los mensajes y que los datos siguen ahí tras reiniciar el servidor.
 
 ### Fase 5. Entrega
 - [ ] Paso 11: Escribir el `README.md` con los requisitos, la instalación, cómo ejecutar migraciones y seeds, cómo arrancar la aplicación, cómo ejecutar las pruebas y la estructura del proyecto.

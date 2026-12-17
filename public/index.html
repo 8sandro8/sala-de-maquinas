@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sala de Máquinas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Sala de Máquinas</h1>
+    <p>Inventario y mantenimiento del homelab</p>
+  </header>
+
+  <main class="container">
+    <div id="global-message" class="message hidden" role="status" aria-live="polite"></div>
+
+    <!-- Bloque de dispositivos -->
+    <section id="devices-section" class="card">
+      <h2>Dispositivos</h2>
+
+      <form id="devices-form" class="resource-form" novalidate>
+        <h3 id="devices-form-title">Nuevo dispositivo</h3>
+        <div id="devices-form-error" class="message message-error hidden" role="alert"></div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="devices-name">Nombre *</label>
+            <input type="text" id="devices-name" name="name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="devices-type">Tipo *</label>
+            <select id="devices-type" name="type" required>
+              <option value="">-- Selecciona un tipo --</option>
+              <option value="server">Servidor</option>
+              <option value="nas">NAS</option>
+              <option value="router">Router</option>
+              <option value="switch">Switch</option>
+              <option value="other">Otro</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="devices-location">Ubicación</label>
+            <input type="text" id="devices-location" name="location">
+          </div>
+
+          <div class="form-field">
+            <label for="devices-ip-address">Dirección IP</label>
+            <input type="text" id="devices-ip-address" name="ip_address">
+          </div>
+
+          <div class="form-field form-checkbox">
+            <label>
+              <input type="checkbox" id="devices-is-active" name="is_active" checked>
+              Activo
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="devices-submit" class="btn btn-primary">Guardar</button>
+          <button type="button" id="devices-cancel" class="btn btn-secondary hidden">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="table-wrapper">
+        <table id="devices-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Tipo</th>
+              <th>Ubicación</th>
+              <th>Dirección IP</th>
+              <th>Activo</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="devices-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bloque de servicios -->
+    <section id="services-section" class="card">
+      <h2>Servicios</h2>
+
+      <form id="services-form" class="resource-form" novalidate>
+        <h3 id="services-form-title">Nuevo servicio</h3>
+        <div id="services-form-error" class="message message-error hidden" role="alert"></div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="services-device-id">Dispositivo *</label>
+            <select id="services-device-id" name="device_id" required>
+              <option value="">-- Selecciona un dispositivo --</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="services-name">Nombre *</label>
+            <input type="text" id="services-name" name="name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="services-port">Puerto</label>
+            <input type="number" id="services-port" name="port" min="1" max="65535" step="1">
+          </div>
+
+          <div class="form-field">
+            <label for="services-description">Descripción</label>
+            <input type="text" id="services-description" name="description">
+          </div>
+
+          <div class="form-field form-checkbox">
+            <label>
+              <input type="checkbox" id="services-is-running" name="is_running" checked>
+              En ejecución
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="services-submit" class="btn btn-primary">Guardar</button>
+          <button type="button" id="services-cancel" class="btn btn-secondary hidden">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="table-wrapper">
+        <table id="services-table">
+          <thead>
+            <tr>
+              <th>Dispositivo</th>
+              <th>Nombre</th>
+              <th>Puerto</th>
+              <th>Descripción</th>
+              <th>En ejecución</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="services-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bloque de mantenimientos -->
+    <section id="maintenances-section" class="card">
+      <h2>Mantenimientos</h2>
+
+      <form id="maintenances-form" class="resource-form" novalidate>
+        <h3 id="maintenances-form-title">Nuevo mantenimiento</h3>
+        <div id="maintenances-form-error" class="message message-error hidden" role="alert"></div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="maintenances-device-id">Dispositivo *</label>
+            <select id="maintenances-device-id" name="device_id" required>
+              <option value="">-- Selecciona un dispositivo --</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="maintenances-type">Tipo *</label>
+            <select id="maintenances-type" name="type" required>
+              <option value="">-- Selecciona un tipo --</option>
+              <option value="update">Actualización</option>
+              <option value="cleaning">Limpieza</option>
+              <option value="backup">Copia de seguridad</option>
+              <option value="repair">Reparación</option>
+              <option value="other">Otro</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="maintenances-description">Descripción *</label>
+            <input type="text" id="maintenances-description" name="description" required>
+          </div>
+
+          <div class="form-field">
+            <label for="maintenances-date">Fecha *</label>
+            <input type="date" id="maintenances-date" name="maintenance_date" required>
+          </div>
+
+          <div class="form-field form-checkbox">
+            <label>
+              <input type="checkbox" id="maintenances-is-done" name="is_done">
+              Realizado
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="maintenances-submit" class="btn btn-primary">Guardar</button>
+          <button type="button" id="maintenances-cancel" class="btn btn-secondary hidden">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="table-wrapper">
+        <table id="maintenances-table">
+          <thead>
+            <tr>
+              <th>Dispositivo</th>
+              <th>Tipo</th>
+              <th>Descripción</th>
+              <th>Fecha</th>
+              <th>Realizado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="maintenances-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
